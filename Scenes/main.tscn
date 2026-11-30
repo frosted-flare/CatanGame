@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://l0plk1il64v8"]
+
+[ext_resource type="Script" uid="uid://c1245147drtyg" path="res://Scripts/eos_login.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bpqey12qdcv0o" path="res://Scripts/multiplayer_control.gd" id="2_bo1nx"]
+
+[node name="EOSLogin" type="Node2D" unique_id=211693217]
+script = ExtResource("1_jjgbg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=345639323]
+
+[node name="Temp" type="Panel" parent="CanvasLayer" unique_id=1597545317]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="CanvasLayer/Temp" unique_id=1410029471]
+layout_mode = 0
+offset_left = 839.0
+offset_top = 486.0
+offset_right = 1104.0
+offset_bottom = 669.0
+theme_override_font_sizes/font_size = 128
+text = "Play"
+
+[node name="Info" type="Label" parent="CanvasLayer/Temp" unique_id=1445642770]
+layout_mode = 0
+offset_left = 622.0
+offset_top = 154.0
+offset_right = 662.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 64
+
+[node name="MultiplayerControl" type="Node2D" parent="." unique_id=473353293]
+script = ExtResource("2_bo1nx")
+
+[connection signal="pressed" from="CanvasLayer/Temp/Play" to="." method="_on_play_pressed"]
