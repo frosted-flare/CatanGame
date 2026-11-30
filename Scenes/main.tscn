@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://l0plk1il64v8"]
 
 [ext_resource type="Script" uid="uid://c1245147drtyg" path="res://Scripts/eos_login.gd" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://csa4mqyldagmt" path="res://Scenes/game.tscn" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://bpqey12qdcv0o" path="res://Scripts/multiplayer_control.gd" id="2_bo1nx"]
 
 [node name="EOSLogin" type="Node2D" unique_id=211693217]
 script = ExtResource("1_jjgbg")
+game_scene = ExtResource("2_8gbba")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=345639323]
 
