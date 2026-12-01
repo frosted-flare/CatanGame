@@ -51,3 +51,5 @@ text = "Send
 
 [node name="MultiplayerControl" type="Node2D" parent="." unique_id=1843903677]
 script = ExtResource("1_ebmjs")
+
+[connection signal="pressed" from="Panel/SendButton" to="MultiplayerControl" method="_on_send_button_pressed"]
