@@ -1,4 +1,33 @@
-extends Node2D
+extends Node3D
+
+var type = false
+var players = []
+var cam_scene = preload("res://Scenes/camera.tscn")
+@export var cameras : Node
+
+func _ready():
+	if multiplayer.is_server(): # Set type
+		type = "Server"
+		setup_server()
+	else:
+		type = "client"
+	
+
+func setup_server(): # Sets up the server
+	var peer_ids = multiplayer.get_peers() # Gets all the clients
+	var amount_peers = peer_ids.size()
+	
+	for id in peer_ids: # Loops though each
+		players.append(peer_ids[id]) # Adds each id to the player list
+		var player_cam = cam_scene.instantiate() # Creates a camera
+		player_cam.owner_id = peer_ids[id]
+		player_cam.cam_offset_rotation = 360 / amount_peers * id + 1
+		player_cam.center_of_rotation = $"../Map/Table".global_position
+		cameras.add_child(player_cam)
+
+
+
+
 
 @rpc("any_peer","call_remote","reliable")
 func send_message_to_server(message): # Client --> Server

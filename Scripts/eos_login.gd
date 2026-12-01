@@ -12,7 +12,10 @@ var EosSetup = false
 
 var local_lobby: HLobby
 
+const LOBBY_SIZE = 2
+
 func _ready() -> void:
+	
 	display.text = "Starting"
 	
 	#Initialize the SDK
@@ -106,7 +109,7 @@ func _on_connect_login_callback(data: Dictionary) -> void:
 func create_lobby():
 	var create_opts := EOS.Lobby.CreateLobbyOptions.new()
 	create_opts.bucket_id = "Fight_Poker"
-	create_opts.max_lobby_members = 2
+	create_opts.max_lobby_members = LOBBY_SIZE
 
 	var new_lobby = await HLobbies.create_lobby_async(create_opts)
 	if new_lobby == null:
@@ -119,9 +122,9 @@ func create_lobby():
 		printerr("Failed to create client: " + EOS.result_str(result))
 		return
 	multiplayer.multiplayer_peer = peer
+	
 	display.text = "Waiting for another player"
 	is_server = true
-	#$CanvasLayer/Temp.visible = false;
 	
 	local_lobby = new_lobby
 
