@@ -1,7 +1,6 @@
 extends Node2D
 
 @onready var display = $CanvasLayer/Temp/Info
-@onready var MultiplayerControl = $MultiplayerControl
 @onready var peer: EOSGMultiplayerPeer = EOSGMultiplayerPeer.new()
 
 @export var game_scene: PackedScene
