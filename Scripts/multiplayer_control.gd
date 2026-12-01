@@ -19,4 +19,4 @@ func receive_message(sender_id,message): # Client --> Server
 	$"../Panel/VBoxContainer".add_child(text_message)
 
 func _on_send_button_pressed() -> void:
-	send_message(str($"../Panel/TextEdit".text))
+	send_message.rpc_id(1,str($"../Panel/TextEdit".text))
