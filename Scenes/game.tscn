@@ -34,6 +34,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2068256627]
 _spawnable_scenes = PackedStringArray("uid://bircowuagqxj5")
 spawn_path = NodePath("../Cameras")
-spawn_limit = 100
 
 [node name="Cameras" type="Node" parent="." unique_id=91412992]
