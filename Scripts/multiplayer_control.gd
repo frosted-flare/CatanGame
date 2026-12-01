@@ -20,9 +20,9 @@ func _on_send_button_pressed() -> void:
 	if multiplayer.is_server():
 		send_message_to_client.rpc(str($"../Panel/TextEdit".text))
 	else:
-		send_message_to_server.rpc_id(multiplayer.get_unique_id(),str($"../Panel/TextEdit".text))
+		send_message_to_server.rpc_id(1,str($"../Panel/TextEdit".text))
 		
-	add_message(1,str($"../Panel/TextEdit".text))
+	add_message(multiplayer.get_unique_id(),str($"../Panel/TextEdit".text))
 	$"../Panel/TextEdit".text = ""
 		
 func add_message(sender_id,message):
