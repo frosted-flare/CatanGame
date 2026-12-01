@@ -1,4 +1,4 @@
-extends Camera3D
+extends Node3D
 
 @export var owner_id = 0
 @export var center_of_rotation = Vector3(0,0,0)
@@ -13,5 +13,5 @@ func _ready():
 		self.current = false
 	
 	self.global_position = cam_position
-	self.look_at(center_of_rotation)
+	$Camera3D.look_at(center_of_rotation)
 	

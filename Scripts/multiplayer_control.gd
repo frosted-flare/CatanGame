@@ -2,7 +2,7 @@ extends Node3D
 
 var type = false
 var players = []
-var cam_scene = preload("res://Scenes/camera.tscn")
+var playermodel = preload("res://Scenes/playermodel.tscn")
 @export var cameras : Node
 
 func _ready():
@@ -21,19 +21,19 @@ func setup_server(): # Sets up the server
 	
 	for i in range(amount_peers): # Loops though each
 		players.append(peer_ids[i]) # Adds each id to the player list
-		var player_cam = cam_scene.instantiate() # Creates a camera
-		player_cam.owner_id = peer_ids[i]
-		player_cam.center_of_rotation = $"../Map/Table".global_position
+		var playermodel = playermodel.instantiate() # Creates a camera
+		playermodel.owner_id = peer_ids[i]
+		playermodel.center_of_rotation = $"../Map/Table".global_position
 		if i == 1:
-			player_cam.cam_position = Vector3(2,2,0)
+			playermodel.cam_position = Vector3(2,2,0)
 		elif i == 2:
-			player_cam.cam_position = Vector3(-2,2,0)
+			playermodel.cam_position = Vector3(-2,2,0)
 		elif i == 3:
-			player_cam.cam_position = Vector3(0,2,2)
+			playermodel.cam_position = Vector3(0,2,2)
 		else:
-			player_cam.cam_position = Vector3(0,2,-2)
+			playermodel.cam_position = Vector3(0,2,-2)
 			
-		cameras.add_child(player_cam,true)
+		cameras.add_child(playermodel,true)
 
 
 
