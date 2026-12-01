@@ -14,6 +14,7 @@ func _ready():
 	
 
 func setup_server(): # Sets up the server
+	await get_tree().create_timer(5.0).timeout
 	var peer_ids = multiplayer.get_peers() # Gets all the clients
 	peer_ids.append(1) # Server needs to be added
 	var amount_peers = peer_ids.size()
