@@ -18,7 +18,7 @@ func setup_server(): # Sets up the server
 	var amount_peers = peer_ids.size()
 	
 	for i in range(amount_peers): # Loops though each
-		players.append(peer_ids[peer_ids[i]]) # Adds each id to the player list
+		players.append(peer_ids[i]) # Adds each id to the player list
 		var player_cam = cam_scene.instantiate() # Creates a camera
 		player_cam.owner_id = peer_ids[i]
 		player_cam.cam_offset_rotation = 360 / amount_peers * peer_ids[i] + 1
