@@ -25,7 +25,7 @@ func setup_server(): # Sets up the server
 		player_cam.owner_id = peer_ids[i]
 		player_cam.cam_offset_rotation = 360 / amount_peers * i
 		player_cam.center_of_rotation = $"../Map/Table".global_position
-		cameras.add_child(player_cam)
+		cameras.add_child(player_cam,true)
 
 
 
