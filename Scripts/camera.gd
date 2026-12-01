@@ -12,5 +12,6 @@ func _ready():
 	else:
 		self.current = false
 	
-	self.global_position = Vector3((2*cos(cam_offset_rotation)),2,(2*sin(cam_offset_rotation)))
+	self.global_position = Vector3(deg_to_rad((2*cos(cam_offset_rotation))),2,deg_to_rad((2*sin(cam_offset_rotation))))
 	self.look_at(center_of_rotation)
+	
