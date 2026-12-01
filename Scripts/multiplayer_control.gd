@@ -27,5 +27,5 @@ func _on_send_button_pressed() -> void:
 		
 func add_message(sender_id,message):
 	var text_message = Label.new()
-	text_message.text = (str(sender_id) + str(message))
+	text_message.text = "Player " +  (str(sender_id) + " : " + str(message))
 	$"../Panel/VBoxContainer".add_child(text_message)
