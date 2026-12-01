@@ -179,6 +179,3 @@ func start_game() -> void:
 	var game_instance = game_scene.instantiate()
 	get_tree().current_scene.add_child(game_instance)
 	$CanvasLayer.visible = false
-
-func _on_play_pressed() -> void:
-	MultiplayerControl.send_message.rpc_id(1,"Hello, this is a test!")

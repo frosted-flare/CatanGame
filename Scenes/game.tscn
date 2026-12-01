@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://csa4mqyldagmt"]
 
+[ext_resource type="Script" uid="uid://bpqey12qdcv0o" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2poj3"]
 bg_color = Color(1, 0.72156864, 0.6039216, 1)
 
@@ -36,3 +38,18 @@ offset_left = 623.0
 offset_top = 148.0
 offset_right = 1139.0
 offset_bottom = 371.0
+
+[node name="SendButton" type="Button" parent="Panel" unique_id=1287673767]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 701.0
+offset_right = 1109.0
+offset_bottom = 797.0
+theme_override_font_sizes/font_size = 64
+text = "Send
+"
+
+[node name="MultiplayerControl" type="Node2D" parent="." unique_id=1843903677]
+script = ExtResource("1_ebmjs")
+
+[connection signal="pressed" from="Panel/SendButton" to="MultiplayerControl" method="_on_send_button_pressed"]
