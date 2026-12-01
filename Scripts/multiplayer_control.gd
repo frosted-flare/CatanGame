@@ -9,11 +9,6 @@ func send_message(message): # Client --> Server
 	var sender_id = multiplayer.get_remote_sender_id()
 	
 	print("Message from peer",sender_id,": ",message)
-	
-	
-@rpc("authority","call_local","reliable")
-func receive_message(sender_id,message): # Client --> Server
-	print("Peer",sender_id,"says:",message)
 	var text_message = Label.new()
 	text_message.text = (str(sender_id) + str(message))
 	$"../Panel/VBoxContainer".add_child(text_message)
