@@ -15,13 +15,14 @@ func _ready():
 
 func setup_server(): # Sets up the server
 	var peer_ids = multiplayer.get_peers() # Gets all the clients
+	peer_ids.append(1) # Server needs to be added
 	var amount_peers = peer_ids.size()
 	
 	for i in range(amount_peers): # Loops though each
 		players.append(peer_ids[i]) # Adds each id to the player list
 		var player_cam = cam_scene.instantiate() # Creates a camera
 		player_cam.owner_id = peer_ids[i]
-		player_cam.cam_offset_rotation = 360 / amount_peers * peer_ids[i] + 1
+		player_cam.cam_offset_rotation = 360 / amount_peers * i
 		player_cam.center_of_rotation = $"../Map/Table".global_position
 		cameras.add_child(player_cam)
 
