@@ -5,7 +5,7 @@ extends Camera3D
 @export var center_of_rotation = 0
 
 
-func _enter_tree():
+func _ready():
 	if owner_id == multiplayer.get_unique_id():
 		set_multiplayer_authority(owner_id)
 		self.current = true
