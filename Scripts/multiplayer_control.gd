@@ -23,8 +23,16 @@ func setup_server(): # Sets up the server
 		players.append(peer_ids[i]) # Adds each id to the player list
 		var player_cam = cam_scene.instantiate() # Creates a camera
 		player_cam.owner_id = peer_ids[i]
-		player_cam.cam_offset_rotation = 360 / amount_peers * i
 		player_cam.center_of_rotation = $"../Map/Table".global_position
+		if i == 1:
+			player_cam.cam_position = Vector3(2,2,0)
+		elif i == 2:
+			player_cam.cam_position = Vector3(-2,2,0)
+		elif i == 3:
+			player_cam.cam_position = Vector3(0,2,2)
+		else:
+			player_cam.cam_position = Vector3(0,2,-2)
+			
 		cameras.add_child(player_cam,true)
 
 
