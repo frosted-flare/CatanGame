@@ -25,7 +25,9 @@ func _physics_process(delta: float):
 			locked = not locked
 			if locked == true:
 				self.global_position = cam_position
-		
+			else:
+				self.global_position = Vector3(20,20,0)
+
 		if locked == false:
 			if Input.is_action_pressed("Left"):
 				self.global_position -= 10 * delta * -global_transform.basis.z
