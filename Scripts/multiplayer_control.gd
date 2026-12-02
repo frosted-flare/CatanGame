@@ -8,11 +8,11 @@ func _ready():
 		type = "Server"
 		setup_server()
 		var server_script = SERVER.new()
-		$"../MultiplayerFunctions".set_script(server_script)
+		$"../MultiplayerFunctions".add_child(server_script)
 	else:
 		type = "client"
 		var client_script = CLIENT.new()
-		$"../MultiplayerFunctions".set_script(client_script)
+		$"../MultiplayerFunctions".add_child(client_script)
 
 func setup_server(): # Sets up the server
 	await get_tree().create_timer(1).timeout
@@ -33,6 +33,6 @@ func setup_server(): # Sets up the server
 		else:
 			cam_pos = Vector3(0,20,-20)
 			
-		$"../MultiplayerFunctions".create_player(peer_ids[i],cam_pos,$"../Map/Table".global_position)		
+		$"../MultiplayerFunctions".create_player(peer_ids[i],cam_pos,$"../Map/Table".global_position)
 		
 	$"../TerrainGen".setup()
