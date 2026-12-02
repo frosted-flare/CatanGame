@@ -45,7 +45,7 @@ _spawnable_scenes = PackedStringArray("uid://bircowuagqxj5")
 spawn_path = NodePath("../PlayerModels")
 
 [node name="HexSpawner" type="MultiplayerSpawner" parent="." unique_id=1346002550]
-_spawnable_scenes = PackedStringArray("uid://gqpntxetq8xi")
+_spawnable_scenes = PackedStringArray("uid://b3huit8nk77tx")
 spawn_path = NodePath("../Hexes")
 
 [node name="PlayerModels" type="Node" parent="." unique_id=91412992]
