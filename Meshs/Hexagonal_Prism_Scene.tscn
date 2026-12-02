@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3huit8nk77tx"]
+
+[ext_resource type="PackedScene" uid="uid://gqpntxetq8xi" path="res://Meshs/Hexagonal_Prism.glb" id="1_iek54"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_iek54"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Tinkercad GLTF Scene" unique_id=1691000814 instance=ExtResource("1_iek54")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." index="1" unique_id=1969254008]
+replication_config = SubResource("SceneReplicationConfig_iek54")

@@ -18,9 +18,7 @@ var hex_width : float = 0
 var vertex_array : Array = []
 var edges_array : Array = []
 
-
-
-func _ready() -> void:
+func setup():
 	hex_width = get_width(hex_side_length)
 	create_terrain(5)
 	vertex_array = remove_duplicates(vertex_array) # 
@@ -44,7 +42,7 @@ func create_terrain(num_players):
 				
 				var center_y = i * (hex_side_length * 1.5)
 			
-				add_child(new_hex)
+				$"../Hexes".add_child(new_hex)
 				compute_vertices(center_x, center_y)
 				compute_edges(center_x, center_y)
 				# In order to work in 3D, this needs to be a vector 3. 

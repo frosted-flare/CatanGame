@@ -34,10 +34,7 @@ func setup_server(): # Sets up the server
 			playermodel.cam_position = Vector3(0,2,-2)
 			
 		cameras.add_child(playermodel,true)
-
-
-
-
+		$"../TerrainGen".setup()
 
 @rpc("any_peer","call_remote","reliable")
 func send_message_to_server(message): # Client --> Server

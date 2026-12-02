@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bpqey12qdcv0o" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://c47ryvy34uwld" path="res://Scripts/game.gd" id="1_qxrlw"]
+[ext_resource type="Script" uid="uid://bwtsw6487a2l5" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://gqpntxetq8xi" path="res://Meshs/Hexagonal_Prism.glb" id="4_3dryh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebmjs"]
 albedo_color = Color(0.3892737, 0.08442692, 0.08500066, 1)
@@ -37,8 +39,19 @@ text = "Hello, this is
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1203987249]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3, 0)
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2068256627]
+[node name="ModelSpawner" type="MultiplayerSpawner" parent="." unique_id=2068256627]
 _spawnable_scenes = PackedStringArray("uid://bircowuagqxj5")
 spawn_path = NodePath("../PlayerModels")
 
+[node name="HexSpawner" type="MultiplayerSpawner" parent="." unique_id=1346002550]
+_spawnable_scenes = PackedStringArray("uid://gqpntxetq8xi")
+spawn_path = NodePath("../Hexes")
+
 [node name="PlayerModels" type="Node" parent="." unique_id=91412992]
+
+[node name="Hexes" type="Node" parent="." unique_id=867775600]
+
+[node name="TerrainGen" type="Node3D" parent="." unique_id=1677155848]
+script = ExtResource("3_wrm1d")
+hex_side_length = 2.5
+hex_scene = ExtResource("4_3dryh")
