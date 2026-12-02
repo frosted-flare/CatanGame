@@ -6,6 +6,7 @@ extends Node3D
 
 
 func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if owner_id == multiplayer.get_unique_id():
 		set_multiplayer_authority(owner_id)
 		$Camera3D.current = true
@@ -15,3 +16,7 @@ func _ready():
 	self.global_position = cam_position
 	$Camera3D.look_at(center_of_rotation)
 	
+func _input(event: InputEvent) -> void: 
+	$".".rotation.y -= event.relative.x / 1000 
+	$Camera3D.rotation.x -= event.relative.y / 1000 
+	$Camera3D.rotation.x = clamp($Camera3D.rotation.x,-1.1,1.5)
