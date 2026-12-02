@@ -4,9 +4,10 @@ extends Node3D
 @export var center_of_rotation = Vector3(0,0,0)
 @export var cam_position = Vector3(0,0,0)
 var locked = true
-	
-func _ready():
+
+func _enter_tree():
 	set_multiplayer_authority(owner_id)
+func _ready():
 	if is_multiplayer_authority():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Locks mouse
 		if owner_id == multiplayer.get_unique_id():
