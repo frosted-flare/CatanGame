@@ -13,9 +13,9 @@ func _ready():
 @rpc("any_peer","call_local","reliable")
 func create_player(owner_id,cam_position,center_of_rotation):
 	var player = playermodel.instantiate()
-	playermodel.owner_id = owner_id
-	playermodel.cam_position = cam_position
-	playermodel.center_of_rotation = center_of_rotation
-	spawn_path.add_child(playermodel)
-	playermodel.setup()
+	player.owner_id = owner_id
+	player.cam_position = cam_position
+	player.center_of_rotation = center_of_rotation
+	spawn_path.add_child(player)
+	player.setup()
 	
