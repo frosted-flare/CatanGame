@@ -30,7 +30,7 @@ func _physics_process(delta: float):
 			self.global_position -= 10 * delta * -global_transform.basis.z
 		elif Input.is_action_pressed("Right"):
 			self.global_position += 10 * delta * -global_transform.basis.z
-		elif Input.is_action_pressed("Forward"):
+		if Input.is_action_pressed("Forward"):
 			self.global_position -= 10 * delta * global_transform.basis.x
 		elif Input.is_action_pressed("Back"):
 			self.global_position += 10 * delta * global_transform.basis.x
