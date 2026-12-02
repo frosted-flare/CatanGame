@@ -4,11 +4,10 @@ extends Node3D
 @export var cam_position = Vector3(0,0,0)
 @export var owner_id = 0
 var locked = true
-
-func _enter_tree():
-	print(owner_id,": owner_id",multiplayer.get_unique_id(),": client id")
+	
+func setup():
 	set_multiplayer_authority(owner_id)
-func _ready():
+		
 	if is_multiplayer_authority():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Locks mouse
 		if owner_id == multiplayer.get_unique_id():

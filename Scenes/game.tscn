@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://csa4mqyldagmt"]
 
-[ext_resource type="Script" uid="uid://bpqey12qdcv0o" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://b20a5wmamaxrk" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://c47ryvy34uwld" path="res://Scripts/game.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bwtsw6487a2l5" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://b3huit8nk77tx" path="res://Meshs/Hexagonal_Prism_Scene.tscn" id="4_3dryh"]
@@ -22,9 +22,8 @@ ambient_light_color = Color(1, 1, 1, 1)
 script = ExtResource("1_qxrlw")
 table = NodePath("Map/Table")
 
-[node name="MultiplayerControl" type="Node3D" parent="." unique_id=85921550 node_paths=PackedStringArray("cameras")]
+[node name="MultiplayerControl" type="Node3D" parent="." unique_id=85921550]
 script = ExtResource("1_ebmjs")
-cameras = NodePath("../PlayerModels")
 
 [node name="Map" type="Node3D" parent="." unique_id=1322022887]
 
@@ -59,3 +58,5 @@ hex_scene = ExtResource("4_3dryh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1507180074]
 environment = SubResource("Environment_3dryh")
+
+[node name="MultiplayerFunctions" type="Node" parent="." unique_id=1896690759]
