@@ -1,11 +1,12 @@
 extends Node3D
 
-@export var owner_id = 0
 @export var center_of_rotation = Vector3(0,0,0)
 @export var cam_position = Vector3(0,0,0)
+@export var owner_id = 0
 var locked = true
 
 func _enter_tree():
+	print(owner_id,": owner_id",multiplayer.get_unique_id(),": client id")
 	set_multiplayer_authority(owner_id)
 func _ready():
 	if is_multiplayer_authority():
@@ -21,7 +22,6 @@ func _ready():
 	
 func _physics_process(delta: float):
 	if is_multiplayer_authority():
-	
 		if Input.is_action_just_pressed("Lock"):
 			locked = not locked
 			if locked == true:

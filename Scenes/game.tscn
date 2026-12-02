@@ -44,6 +44,10 @@ text = "Hello, this is
 _spawnable_scenes = PackedStringArray("uid://b3huit8nk77tx")
 spawn_path = NodePath("../Hexes")
 
+[node name="ModelSpawner" type="MultiplayerSpawner" parent="." unique_id=918921595]
+_spawnable_scenes = PackedStringArray("uid://bircowuagqxj5")
+spawn_path = NodePath("../PlayerModels")
+
 [node name="PlayerModels" type="Node" parent="." unique_id=91412992]
 
 [node name="Hexes" type="Node" parent="." unique_id=867775600]
@@ -55,7 +59,3 @@ hex_scene = ExtResource("4_3dryh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1507180074]
 environment = SubResource("Environment_3dryh")
-
-[node name="ModelSpawner" type="MultiplayerSpawner" parent="." unique_id=918921595]
-_spawnable_scenes = PackedStringArray("uid://bircowuagqxj5")
-spawn_path = NodePath("../PlayerModels")
