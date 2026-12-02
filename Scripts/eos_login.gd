@@ -12,7 +12,7 @@ var EosSetup = false
 
 var local_lobby: HLobby
 
-const LOBBY_SIZE = 2
+const LOBBY_SIZE = 4
 
 func _ready() -> void:
 	
