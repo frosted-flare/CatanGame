@@ -5,7 +5,7 @@ extends Node3D
 @export var hex_scene : PackedScene
 
 # This needs to be changed to find the Global number of players: 
-var number_of_players : int = 5
+var number_of_players : int = 4
 
 # Don't mess with these!
 var three_to_four_player_array : Array = [[0, 1, 1, 1, 0], [0, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 0]]
