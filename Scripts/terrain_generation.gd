@@ -1,4 +1,4 @@
-extends Node2D
+extends Node3D
 
 # These are the only values that need to be used in this code.
 @export var hex_side_length : float = 0
