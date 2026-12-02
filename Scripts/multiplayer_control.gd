@@ -25,13 +25,13 @@ func setup_server(): # Sets up the server
 		playermodel.owner_id = peer_ids[i]
 		playermodel.center_of_rotation = $"../Map/Table".global_position
 		if i == 1:
-			playermodel.cam_position = Vector3(2,2,0)
+			playermodel.cam_position = Vector3(20,20,0)
 		elif i == 2:
-			playermodel.cam_position = Vector3(-2,2,0)
+			playermodel.cam_position = Vector3(-20,20,0)
 		elif i == 3:
-			playermodel.cam_position = Vector3(0,2,2)
+			playermodel.cam_position = Vector3(0,20,2)
 		else:
-			playermodel.cam_position = Vector3(0,2,-2)
+			playermodel.cam_position = Vector3(0,20,-20)
 			
 		cameras.add_child(playermodel,true)
 		$"../TerrainGen".setup()

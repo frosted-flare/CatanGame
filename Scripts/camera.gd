@@ -10,11 +10,13 @@ func _ready():
 	if owner_id == multiplayer.get_unique_id():
 		set_multiplayer_authority(owner_id)
 		$Camera3D.current = true
+		$MeshInstance3D.visible = false
 	else:
 		$Camera3D.current = false
 	
 	self.global_position = cam_position
 	$Camera3D.look_at(center_of_rotation)
+	
 	
 func _input(event: InputEvent) -> void: 
 	if event is InputEventMouseMotion:
