@@ -8,11 +8,11 @@ func _ready():
 		type = "Server"
 		setup_server()
 		var server_script = SERVER.new()
-		$MultiplayerController.set_script(server_script)
+		$"../MultiplayerFunctions".set_script(server_script)
 	else:
 		type = "client"
 		var client_script = CLIENT.new()
-		$MultiplayerController.set_script(client_script)
+		$"../MultiplayerFunctions".set_script(client_script)
 
 func setup_server(): # Sets up the server
 	await get_tree().create_timer(1).timeout
