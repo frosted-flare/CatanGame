@@ -9,7 +9,6 @@ var locked = true
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Locks mouse
 	if owner_id == multiplayer.get_unique_id():
-		set_multiplayer_authority(owner_id)
 		$Camera3D.current = true
 		$MeshInstance3D.visible = false # Makes the players camera active
 	else:
