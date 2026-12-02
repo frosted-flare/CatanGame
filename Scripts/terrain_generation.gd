@@ -42,7 +42,7 @@ func create_terrain(num_players):
 				
 				var center_y = i * (hex_side_length * 1.5)
 			
-				$"../Hexes".add_child(new_hex)
+				$"../Hexes".add_child(new_hex,true) # True has been added so all childs have different names
 				compute_vertices(center_x, center_y)
 				compute_edges(center_x, center_y)
 				# In order to work in 3D, this needs to be a vector 3. 
