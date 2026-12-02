@@ -3,22 +3,39 @@ extends Node3D
 @export var owner_id = 0
 @export var center_of_rotation = Vector3(0,0,0)
 @export var cam_position = Vector3(0,0,0)
+var locked = true
 
 
 func _ready():
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Locks mouse
 	if owner_id == multiplayer.get_unique_id():
 		set_multiplayer_authority(owner_id)
 		$Camera3D.current = true
-		$MeshInstance3D.visible = false
+		$MeshInstance3D.visible = false # Makes the players camera active
 	else:
 		$Camera3D.current = false
 	
 	self.global_position = cam_position
 	$Camera3D.look_at(center_of_rotation)
 	
+func _physics_process(delta: float):
 	
-func _input(event: InputEvent) -> void: 
+	if Input.is_action_just_pressed("Lock"):
+		locked = not locked
+		if locked == true:
+			self.global_position = cam_position
+	
+	if locked == false:
+		if Input.is_action_pressed("Left"):
+			self.global_position.x += 10 * delta
+		elif Input.is_action_pressed("Right"):
+			self.global_position.x -= 10 * delta
+		elif Input.is_action_pressed("Forward"):
+			self.global_position.z -= 10 * delta
+		elif Input.is_action_pressed("Back"):
+			self.global_position.z -= 10 * delta			
+			
+func _input(event: InputEvent) -> void: # Makes the camera look at the mouse
 	if event is InputEventMouseMotion:
 		$".".rotation.y -= event.relative.x / 1000 
 		$Camera3D.rotation.x -= event.relative.y / 1000 
