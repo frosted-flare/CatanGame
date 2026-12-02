@@ -33,6 +33,6 @@ func setup_server(): # Sets up the server
 		else:
 			cam_pos = Vector3(0,20,-20)
 			
-		$"../MultiplayerFunctions".get_child(0).create_player(peer_ids[i],cam_pos,$"../Map/Table".global_position)
+		$"../MultiplayerFunctions".get_child(0).create_player(peer_ids[i],cam_pos,Vector3(0,0,0))
 		
 	$"../TerrainGen".setup()
