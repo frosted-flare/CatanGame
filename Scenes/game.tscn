@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bpqey12qdcv0o" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://c47ryvy34uwld" path="res://Scripts/game.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bwtsw6487a2l5" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://gqpntxetq8xi" path="res://Meshs/Hexagonal_Prism.glb" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://b3huit8nk77tx" path="res://Meshs/Hexagonal_Prism_Scene.tscn" id="4_3dryh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebmjs"]
 albedo_color = Color(0.3892737, 0.08442692, 0.08500066, 1)
