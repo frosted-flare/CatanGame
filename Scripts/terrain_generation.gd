@@ -17,10 +17,9 @@ var hex_width : float = 0
 # I think that these should be made Global. 
 var vertex_array : Array = []
 var edges_array : Array = []
-
 func setup():
 	hex_width = get_width(hex_side_length)
-	create_terrain(5)
+	create_terrain(number_of_players)
 	vertex_array = remove_duplicates(vertex_array) # 
 	edges_array = remove_duplicates(edges_array)
 	remove_adjacent_vertices(vertex_array[7], 10)
