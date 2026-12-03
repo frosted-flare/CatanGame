@@ -30,7 +30,6 @@ func _physics_process(delta: float):
 				$".".global_rotation.y = 0
 				$Camera3D.rotation_degrees = Vector3(-30,90,0)
 
-
 		if locked == false:
 			if Input.is_action_pressed("Left"):
 				self.global_position += Vector3(0,0,10) * delta 
@@ -46,3 +45,10 @@ func _input(event: InputEvent) -> void: # Makes the camera look at the mouse
 			$".".global_rotation.y -= event.relative.x / 1000 
 			$Camera3D.rotation.x -= event.relative.y / 1000 
 			$Camera3D.rotation.x = clamp($Camera3D.rotation.x,-1.1,1.5)
+	elif is_multiplayer_authority() and event is InputEventMouseButton and event.is_pressed() and locked == false:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			$Camera3D.position.y += 0.1
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			$Camera3D.position.y -= 0.1
+		
+		
