@@ -27,7 +27,7 @@ func _physics_process(delta: float):
 				self.global_position = cam_position
 			else:
 				self.global_position = Vector3(20,20,0)
-				$".".global_rotation.y = 0
+				$".".global_rotatio = Vector3(0,0,0)
 
 		if locked == false:
 			if Input.is_action_pressed("Left"):
@@ -37,7 +37,7 @@ func _physics_process(delta: float):
 			if Input.is_action_pressed("Forward"):
 				self.global_position += Vector3(-10,0,0) * delta 
 			elif Input.is_action_pressed("Back"):
-				self.global_position += Vector3(10,0,10) * delta 
+				self.global_position += Vector3(10,0,0) * delta 
 				
 func _input(event: InputEvent) -> void: # Makes the camera look at the mouse
 	if is_multiplayer_authority():
