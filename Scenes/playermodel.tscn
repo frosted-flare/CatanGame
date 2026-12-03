@@ -27,9 +27,6 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ifga7"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_ifga7"]
-size = Vector3(0.1, 0.1, 10)
-
 [node name="PlayerModel" type="Node3D" unique_id=1991106786]
 script = ExtResource("1_ifga7")
 
@@ -65,7 +62,3 @@ grow_vertical = 2
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1542733919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5737294, 0.51175636)
 mesh = SubResource("CapsuleMesh_ifga7")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=26377295]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.7396264)
-mesh = SubResource("BoxMesh_ifga7")
