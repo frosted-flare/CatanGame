@@ -49,10 +49,10 @@ func _input(event: InputEvent) -> void: # Makes the camera look at the mouse
 	elif is_multiplayer_authority() and event is InputEventMouseButton and event.is_pressed() and locked == false:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			var zoom_tween = create_tween()
-			zoom_tween.tween_property($Camera3D,"position:y",$Camera3D.position.y+5,0.25)
+			zoom_tween.tween_property($Camera3D,"position:y",$Camera3D.position.y-5,0.25)
 			zoom_tween.play()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var zoom_tween = create_tween()
-			zoom_tween.tween_property($Camera3D,"position:y",$Camera3D.position.y-5,0.25)
+			zoom_tween.tween_property($Camera3D,"position:y",$Camera3D.position.y+5,0.25)
 			zoom_tween.play()
 		
