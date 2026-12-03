@@ -28,8 +28,7 @@ func _physics_process(delta: float):
 			else:
 				self.global_position = Vector3(20,20,0)
 				$".".global_rotation.y = 0
-				$Camera3D.rotation.x = 90
-				$Camera3D.rotation.x = -0.5
+				$Camera3D.rotation = Vector3(-30,90,0)
 
 
 		if locked == false:
