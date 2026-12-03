@@ -28,7 +28,7 @@ func _physics_process(delta: float):
 			else:
 				self.global_position = Vector3(20,20,0)
 				$".".global_rotation = Vector3(0,0,0)
-				$Camera3D.rotation = Vector3(-30,180,0)
+				$Camera3D.rotation = Vector3(-50,90,0)
 
 
 		if locked == false:
@@ -42,8 +42,7 @@ func _physics_process(delta: float):
 				self.global_position += Vector3(10,0,0) * delta 
 				
 func _input(event: InputEvent) -> void: # Makes the camera look at the mouse
-	if is_multiplayer_authority():
-		if event is InputEventMouseMotion:
+	if is_multiplayer_authority() and event is InputEventMouseMotion and locked == true:
 			$".".global_rotation.y -= event.relative.x / 1000 
 			$Camera3D.rotation.x -= event.relative.y / 1000 
 			$Camera3D.rotation.x = clamp($Camera3D.rotation.x,-1.1,1.5)
