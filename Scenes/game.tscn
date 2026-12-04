@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b20a5wmamaxrk" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://c47ryvy34uwld" path="res://Scripts/game.gd" id="1_qxrlw"]
-[ext_resource type="Script" uid="uid://bwtsw6487a2l5" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
+[ext_resource type="Script" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://b3huit8nk77tx" path="res://Meshs/Hexagonal_Prism_Scene.tscn" id="4_3dryh"]
 
 [node name="Game" type="Node3D" unique_id=1293032268]

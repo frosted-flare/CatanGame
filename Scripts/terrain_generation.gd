@@ -17,11 +17,8 @@ var hex_width : float = 0
 # I think that these should be made Global. 
 var vertex_array : Array = []
 var edges_array : Array = []
-<<<<<<< HEAD:Test/terrain_generation.gd
-func setup() -> void:
-=======
+
 func setup():
->>>>>>> parent of c52491f (Added updated stuff):Scripts/terrain_generation.gd
 	hex_width = get_width(hex_side_length)
 	create_terrain(number_of_players)
 	vertex_array = remove_duplicates(vertex_array) # 
