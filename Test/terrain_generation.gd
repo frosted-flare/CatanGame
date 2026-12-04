@@ -49,7 +49,7 @@ func create_terrain(num_players):
 				
 				var center_y = i * (hex_side_length * 1.5)
 			
-				add_child(new_hex,true) # True has been added so all childs have different names
+				$"../Hexes".add_child(new_hex,true) # True has been added so all childs have different names
 				compute_vertices(center_x, center_y)
 				compute_edges(center_x, center_y)
 				new_hex.add_to_group("Hexes")
