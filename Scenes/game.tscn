@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b20a5wmamaxrk" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://c47ryvy34uwld" path="res://Scripts/game.gd" id="1_qxrlw"]
+<<<<<<< HEAD
 [ext_resource type="Script" uid="uid://bnokc1b0m6l1u" path="res://Test/terrain_generation.gd" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://b3huit8nk77tx" path="res://Meshs/Hexagonal_Prism_Scene.tscn" id="4_3dryh"]
 
@@ -158,6 +159,10 @@ fog_light_color = Color(0.53073335, 0.72048193, 0.93591297, 1)
 fog_light_energy = 1.25
 fog_sun_scatter = 0.1
 fog_density = 0.005
+=======
+[ext_resource type="Script" uid="uid://bwtsw6487a2l5" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://b3huit8nk77tx" path="res://Meshs/Hexagonal_Prism_Scene.tscn" id="4_3dryh"]
+>>>>>>> parent of c52491f (Added updated stuff)
 
 [node name="Game" type="Node3D" unique_id=1293032268]
 script = ExtResource("1_qxrlw")

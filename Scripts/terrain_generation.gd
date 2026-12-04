@@ -11,33 +11,29 @@ var number_of_players : int = 4
 var three_to_four_player_array : Array = [[0, 1, 1, 1, 0], [0, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 1, 1, 0]]
 var five_to_six_player_array : Array = [[0, 1, 1, 1, 0, 0], [0, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 0], [0, 1, 1, 1, 1, 0], [0, 1, 1, 1, 0, 0]]
 
-var three_to_four_player_resources: Array = ["Fo", "Fo", "Fo", "Fo", "P", "P", "P", "P", "Fe", "Fe", "Fe", "Fe", "H", "H", "H" ,"M", "M", "M", "D"]
-var five_to_six_player_resources : Array = ["Fo", "Fo", "Fo", "Fo", "Fo", "Fo", "P", "P", "P", "P", "P", "P", "Fe", "Fe", "Fe", "Fe", "Fe", "Fe", "H", "H", "H" , "H", "H", "M", "M", "M", "M", "M", "D", "D"]
-
 var terrain_array : Array
-var resource_array : Array
 var hex_width : float = 0
 
 # I think that these should be made Global. 
 var vertex_array : Array = []
 var edges_array : Array = []
+<<<<<<< HEAD:Test/terrain_generation.gd
 func setup() -> void:
+=======
+func setup():
+>>>>>>> parent of c52491f (Added updated stuff):Scripts/terrain_generation.gd
 	hex_width = get_width(hex_side_length)
 	create_terrain(number_of_players)
 	vertex_array = remove_duplicates(vertex_array) # 
 	edges_array = remove_duplicates(edges_array)
-	distribute_resources()
-	get_board_center()
-	
-func create_terrain(num_players): 
+	remove_adjacent_vertices(vertex_array[7], 10)
 
+func create_terrain(num_players): 
 	if num_players > 4: 
 		terrain_array = five_to_six_player_array 
-		resource_array = five_to_six_player_resources
 	else: 
 		terrain_array = three_to_four_player_array
-		resource_array = three_to_four_player_resources
-
+	print(terrain_array)
 	for i in range(terrain_array.size()):
 		for j in range(terrain_array[0].size()):
 			if terrain_array[i][j] == 1:
@@ -52,8 +48,8 @@ func create_terrain(num_players):
 				$"../Hexes".add_child(new_hex,true) # True has been added so all childs have different names
 				compute_vertices(center_x, center_y)
 				compute_edges(center_x, center_y)
-				new_hex.add_to_group("Hexes")
-				new_hex.global_position = Vector3(center_x, 2, center_y) 
+				# In order to work in 3D, this needs to be a vector 3. 
+				new_hex.global_position = Vector3(center_x,2,center_y) 
 
 func compute_vertices(x, y): 
 	for i in range(6): 
@@ -70,38 +66,19 @@ func compute_edges(x, y):
 func get_width(side_length : float) -> float: 
 	return side_length * sqrt(3)
 
+# When the 
 func remove_duplicates(list : Array) -> Array: 
-	var running_list : Array = []
+	var running_list : Array= []
 	for vector in list:
 		if not vector in running_list: 
 			running_list.append(vector)
 	return running_list
 	
-func get_board_center():
-	var center_coords = []
-	for hex in get_tree().get_nodes_in_group("Hexes"): 
-		center_coords.append(hex.global_position)
-		 
-	var sum := Vector3.ZERO
-	for pos in center_coords:
-		sum += pos
-	
-	return  sum / center_coords.size()
-	
+# This function takes the input as the vertex where the settlement is being placed. 
+# It then looks through every vertex in the vertex_array to see if they are one side length apart, and if they are, it removes them from the array. 
 func remove_adjacent_vertices(vertex : Vector2, tolerance):
 	vertex_array.erase(vertex)
 	for i in range(vertex_array.size() - 1, -1, -1): 
 		var target_vector = vertex_array[i]
 		if absf(vertex.distance_to(target_vector) - hex_side_length) <= tolerance: 
 			vertex_array.remove_at(i)
-
-func distribute_resources():
-	resource_array.shuffle()
-	var hexes = get_tree().get_nodes_in_group("Hexes")
-	for i in range(hexes.size()):
-		var hex = hexes[i]
-		hex.resource = resource_array[i]
-
-func distribute_numbers(): 
-	pass
-	
