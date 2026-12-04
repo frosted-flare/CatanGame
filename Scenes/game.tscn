@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b20a5wmamaxrk" path="res://Scripts/multiplayer_control.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://c47ryvy34uwld" path="res://Scripts/game.gd" id="1_qxrlw"]
-[ext_resource type="Script" path="res://Test/terrain_generation.gd" id="3_wrm1d"]
+[ext_resource type="Script" uid="uid://bwtsw6487a2l5" path="res://Scripts/terrain_generation.gd" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://b3huit8nk77tx" path="res://Meshs/Hexagonal_Prism_Scene.tscn" id="4_3dryh"]
 
 [node name="Game" type="Node3D" unique_id=1293032268]
@@ -32,6 +32,6 @@ hex_scene = ExtResource("4_3dryh")
 
 [node name="MultiplayerFunctions" type="Node" parent="." unique_id=1896690759]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1740279709]
-transform = Transform3D(0.6078355, -0.6455527, 0.46238273, 0.09279037, 0.63605493, 0.7660445, -0.78862286, -0.42272434, 0.44651783, 0, 20, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1439700154]
+transform = Transform3D(0.6078355, -0.64555275, 0.46238273, 0.09279037, 0.63605493, 0.76604444, -0.78862286, -0.42272428, 0.44651783, 0, 20, 0)
 shadow_enabled = true
