@@ -1,10 +1,7 @@
 [gd_scene format=4 uid="uid://b3huit8nk77tx"]
 
 [ext_resource type="PackedScene" uid="uid://gqpntxetq8xi" path="res://Meshs/Hexagonal_Prism.glb" id="1_iek54"]
-<<<<<<< HEAD
-[ext_resource type="Script" uid="uid://crswgvfi5l1ci" path="res://Scripts/hexagonal_prism_scene.gd" id="2_f0djg"]
-=======
->>>>>>> parent of c52491f (Added updated stuff)
+[ext_resource type="Script" path="res://Scripts/hexagonal_prism_scene.gd" id="2_f0djg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iek54"]
 albedo_color = Color(0.79607844, 0.7411765, 0.5764706, 1)
@@ -67,6 +64,7 @@ properties/3/spawn = true
 properties/3/replication_mode = 2
 
 [node name="Tinkercad GLTF Scene" unique_id=1691000814 instance=ExtResource("1_iek54")]
+script = ExtResource("2_f0djg")
 
 [node name="Mesh_Mesh_head_geo_001_lambert2SG_001" parent="Node" parent_id_path=PackedInt32Array(622757471) index="0" unique_id=463766541]
 surface_material_override/0 = SubResource("StandardMaterial3D_iek54")
@@ -76,7 +74,6 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 2.0393234e-16, 0.918
 mesh = SubResource("ArrayMesh_33bqo")
 surface_material_override/0 = SubResource("StandardMaterial3D_f0djg")
 
-<<<<<<< HEAD
 [node name="Information" type="Node3D" parent="." index="1" unique_id=1609557875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.830268, 0)
 
@@ -91,7 +88,3 @@ text = "Resource"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." index="2" unique_id=1372227748]
 replication_config = SubResource("SceneReplicationConfig_f0djg")
-=======
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." index="1" unique_id=1969254008]
-replication_config = SubResource("SceneReplicationConfig_iek54")
->>>>>>> parent of c52491f (Added updated stuff)
