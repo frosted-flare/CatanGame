@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b3huit8nk77tx"]
 
 [ext_resource type="PackedScene" uid="uid://gqpntxetq8xi" path="res://Meshs/Hexagonal_Prism.glb" id="1_iek54"]
+[ext_resource type="Script" uid="uid://duavw1do3hj2x" path="res://Meshs/hexagonal_prism_scene.gd" id="2_f0djg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iek54"]
 albedo_color = Color(0.79607844, 0.7411765, 0.5764706, 1)
@@ -57,6 +58,7 @@ properties/1/spawn = true
 properties/1/replication_mode = 2
 
 [node name="Tinkercad GLTF Scene" unique_id=1691000814 instance=ExtResource("1_iek54")]
+script = ExtResource("2_f0djg")
 
 [node name="Mesh_Mesh_head_geo_001_lambert2SG_001" parent="Node" parent_id_path=PackedInt32Array(622757471) index="0" unique_id=463766541]
 surface_material_override/0 = SubResource("StandardMaterial3D_iek54")
@@ -68,3 +70,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_f0djg")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." index="1" unique_id=1969254008]
 replication_config = SubResource("SceneReplicationConfig_iek54")
+
+[node name="Information" type="Node3D" parent="." index="2" unique_id=1609557875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.830268, 0)
+
+[node name="Number" type="Label3D" parent="Information" index="0" unique_id=87681029]
+pixel_size = 0.06
+text = "Number"
+
+[node name="Resource" type="Label3D" parent="Information" index="1" unique_id=1514440616]
+transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, 1, 8.742278e-08, 1, -4.371139e-08, -0.012952343, -2.3929653, -0.366776)
+pixel_size = 0.03
+text = "Resource"
