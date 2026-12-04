@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b3huit8nk77tx"]
 
 [ext_resource type="PackedScene" uid="uid://gqpntxetq8xi" path="res://Meshs/Hexagonal_Prism.glb" id="1_iek54"]
-[ext_resource type="Script" path="res://Scripts/hexagonal_prism_scene.gd" id="2_f0djg"]
+[ext_resource type="Script" uid="uid://coqfdrbeqfydm" path="res://Scripts/hexagonal_prism_scene.gd" id="2_f0djg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iek54"]
 albedo_color = Color(0.79607844, 0.7411765, 0.5764706, 1)
