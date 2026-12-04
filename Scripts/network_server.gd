@@ -19,5 +19,5 @@ func create_player(owner_id,cam_position,center_of_rotation):
 	player.owner_id = owner_id
 	player.cam_position = cam_position
 	player.center_of_rotation = center_of_rotation
-	spawn_path.add_child(player)
+	spawn_path.add_child(player,true)
 	player.setup()
