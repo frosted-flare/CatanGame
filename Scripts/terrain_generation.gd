@@ -2,7 +2,6 @@ extends Node3D
 
 # These are the only values that need to be used in this code.
 @export var hex_side_length : float = 0
-@export var hex_scene : PackedScene
 
 # This needs to be changed to find the Global number of players: 
 var number_of_players : int = 4
@@ -42,7 +41,6 @@ func create_terrain(num_players):
 	for i in range(terrain_array.size()):
 		for j in range(terrain_array[0].size()):
 			if terrain_array[i][j] == 1:
-				var new_hex = hex_scene.instantiate()
 			
 				var center_x = j * hex_width
 				if i % 2 == 1:
@@ -52,9 +50,7 @@ func create_terrain(num_players):
 			
 				compute_vertices(center_x, center_y)
 				compute_edges(center_x, center_y)
-				new_hex.add_to_group("Hexes")
-				new_hex.global_position = Vector3(center_x, 2, center_y) 
-				$"../Hexes".add_child(new_hex,true) # True has been added so all childs have different names
+				$"../MultiplayerFunctions".create_hex(center_x,center_y,nu)
 
 func compute_vertices(x, y): 
 	for i in range(6): 

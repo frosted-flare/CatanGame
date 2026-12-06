@@ -5,6 +5,8 @@ var playermodel
 var root_node
 var spawn_path
 
+var hex_scene = preload("res://Meshs/Hexagonal_Prism_Scene.tscn")
+
 func _ready():
 	playermodel = preload("res://Scenes/playermodel.tscn")
 	root_node = get_parent().owner # somehow this works 
@@ -21,3 +23,14 @@ func create_player(owner_id,cam_position,center_of_rotation):
 	player.center_of_rotation = center_of_rotation
 	spawn_path.add_child(player,true)
 	player.setup()
+
+@rpc("any_peer","call_local","reliable")
+func create_hex(center_x,center_y):
+	for client in multiplayer.get_peers():
+		create_player.rpc_id(client,position)
+		
+	var new_hex = hex_scene.instantiate()
+	new_hex.add_to_group("Hexes")
+	new_hex.global_position = Vector3(center_x, 2, center_y) 
+	$"../Hexes".add_child(new_hex,true) # True has been added so all childs have different names
+	
