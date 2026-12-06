@@ -26,7 +26,7 @@ func create_player(owner_id,cam_position,center_of_rotation):
 @rpc("any_peer","call_local","reliable")
 func create_hex(center_x,center_y):
 	for client in multiplayer.get_peers():
-		create_player.rpc_id(client,position)
+		create_hex.rpc_id(client,center_x,center_y)
 		
 	var new_hex = hex_scene.instantiate()
 	new_hex.add_to_group("Hexes")
