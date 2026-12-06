@@ -50,7 +50,7 @@ func create_terrain(num_players):
 			
 				compute_vertices(center_x, center_y)
 				compute_edges(center_x, center_y)
-				$"../MultiplayerFunctions".create_hex(center_x,center_y)
+				$"../MultiplayerFunctions".get_child(0).create_hex(center_x,center_y)
 
 func compute_vertices(x, y): 
 	for i in range(6): 
