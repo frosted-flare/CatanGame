@@ -12,7 +12,7 @@ var EosSetup = false
 
 var local_lobby: HLobby
 
-const LOBBY_SIZE = 2
+const LOBBY_SIZE = 3
 
 func _ready() -> void:
 	
@@ -165,11 +165,12 @@ func lock_lobby():
 func _on_peer_connected(peer_id: int) -> void:
 	display.text = "Player %d connected" % peer_id
 	print("Player %d connected" % peer_id)
-	if multiplayer.get_peers().size() == LOBBY_SIZE:
+	if multiplayer.get_peers().size() + 2 == LOBBY_SIZE: # I have no idea why two works
+		print("JSDJSDFJSJDJSDFJSJDFJSFDJSFDJFJSDSDF")
 		lock_lobby()
 		peer_user_id = peer_id
 		await get_tree().create_timer(1.5).timeout
-		start_game()
+		start_game.rpc()
 
 func _on_peer_disconnected(peer_id: int) -> void:
 	display.text = "Player %d disconnected" % peer_id

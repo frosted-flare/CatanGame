@@ -13,6 +13,7 @@ func _ready():
 		type = "client"
 		var client_script = CLIENT.new()
 		$"../MultiplayerFunctions".add_child(client_script)
+	$"../MultiplayerFunctions".get_child(0).name = "Script"
 
 func setup_server(): # Sets up the server
 	await get_tree().create_timer(1).timeout
