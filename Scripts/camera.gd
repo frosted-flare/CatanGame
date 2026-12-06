@@ -24,6 +24,7 @@ func _physics_process(delta: float):
 		if Input.is_action_just_pressed("Lock"):
 			locked = not locked
 			if locked == true:
+				cam_position.y = 20
 				self.global_position = cam_position
 				$Camera3D.look_at(center_of_rotation)
 			else:
