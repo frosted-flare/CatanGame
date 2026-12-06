@@ -26,9 +26,9 @@ func _physics_process(delta: float):
 			if locked == true:
 				self.global_position = cam_position
 			else:
-				self.global_position = Vector3(20,20,0)
+				self.global_position = center_of_rotation + Vector3(0,20,0)
 				$".".global_rotation.y = 0
-				$Camera3D.rotation_degrees = Vector3(-45,90,0)
+				$Camera3D.rotation_degrees = Vector3(-45,0,0)
 
 		if locked == false:
 			if Input.is_action_pressed("Left"):

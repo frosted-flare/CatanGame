@@ -36,5 +36,5 @@ func spawn_players(center):
 			cam_pos = center + Vector3(0,20,2)
 		else:
 			cam_pos = center + Vector3(0,20,-20)
-		$"../MultiplayerFunctions".get_child(0).create_player(peer_ids[i],cam_pos,Vector3(0,0,0))
+		$"../MultiplayerFunctions".get_child(0).create_player(peer_ids[i],cam_pos,center)
 		
