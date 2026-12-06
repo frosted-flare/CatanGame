@@ -98,6 +98,7 @@ func distribute_resources():
 	for i in range(hexes.size()):
 		var hex = hexes[i]
 		hex.resource = resource_array[i]
+		hex.find_child("Information").find_child("Resource").text = hex.resource
 
 func distribute_numbers(): 
 	pass
