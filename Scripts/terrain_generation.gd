@@ -28,7 +28,7 @@ func setup() -> void:
 	vertex_array = remove_duplicates(vertex_array) # 
 	edges_array = remove_duplicates(edges_array)
 	distribute_resources()
-	get_board_center()
+	$"../MultiplayerControl".spawn_players(get_board_center())
 	
 func create_terrain(num_players): 
 
