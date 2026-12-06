@@ -98,7 +98,7 @@ func distribute_resources():
 	for i in range(hexes.size()):
 		var hex = hexes[i]
 		hex.resource = resource_array[i]
-		$"../MultiplayerFunctions".get_child(0).update_hex(0,resource_array[i])
+		$"../MultiplayerFunctions".get_child(0).update_hex(resource_array[i])
 		
 func distribute_numbers(): 
 	pass
