@@ -165,7 +165,7 @@ func lock_lobby():
 func _on_peer_connected(peer_id: int) -> void:
 	display.text = "Player %d connected" % peer_id
 	print("Player %d connected" % peer_id)
-	if multiplayer.get_peers().size() + 1 == LOBBY_SIZE:
+	if multiplayer.get_peers().size() == LOBBY_SIZE:
 		lock_lobby()
 		peer_user_id = peer_id
 		await get_tree().create_timer(1.5).timeout
