@@ -36,7 +36,7 @@ func create_hex(center_x,center_y):
 @rpc("any_peer","call_local","reliable")
 func update_hex(path):
 	for client in multiplayer.get_peers():
-		create_hex.rpc_id(client,path)
+		update_hex.rpc_id(client,path)
 	var hex = get_node(path)
 	hex.find_child("Information").find_child("Number").text = "0"
 	hex.find_child("Information").find_child("Resource").text = hex.resource
