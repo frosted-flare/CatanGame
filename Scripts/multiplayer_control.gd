@@ -22,8 +22,8 @@ func setup_server(): # Sets up the server
 	
 func spawn_players(center):
 	var peer_ids = multiplayer.get_peers() # Gets all the clients
+	peer_ids.append(multiplayer.get_unique_id())
 	var amount_peers = peer_ids.size()
-	
 	for i in range(amount_peers): # Loops though each
 		players.append(peer_ids[i]) # Adds each id to the player list
 		
@@ -36,6 +36,5 @@ func spawn_players(center):
 			cam_pos = center + Vector3(0,20,2)
 		else:
 			cam_pos = center + Vector3(0,20,-20)
-			
 		$"../MultiplayerFunctions".get_child(0).create_player(peer_ids[i],cam_pos,Vector3(0,0,0))
 		
