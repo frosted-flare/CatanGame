@@ -98,8 +98,8 @@ func distribute_resources():
 	for i in range(hexes.size()):
 		var hex = hexes[i]
 		hex.resource = resource_array[i]
-		hex.find_child("Information").find_child("Resource").text = hex.resource
-
+		$"../MultiplayerFunctions".get_child(0).update_hex(0,resource_array[i])
+		
 func distribute_numbers(): 
 	pass
 	
