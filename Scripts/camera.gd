@@ -34,9 +34,9 @@ func _physics_process(delta: float):
 
 		if locked == false:
 			if Input.is_action_pressed("Left"):
-				self.global_position += Vector3(-10,0,0) * delta 
-			elif Input.is_action_pressed("Right"):
 				self.global_position += Vector3(10,0,0) * delta 
+			elif Input.is_action_pressed("Right"):
+				self.global_position += Vector3(-10,0,0) * delta 
 			if Input.is_action_pressed("Forward"):
 				self.global_position += Vector3(0,0,10) * delta 
 			elif Input.is_action_pressed("Back"):
@@ -51,10 +51,10 @@ func _input(event: InputEvent) -> void: # Makes the camera look at the mouse
 	elif is_multiplayer_authority() and event is InputEventMouseButton and event.is_pressed() and locked == false:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			var zoom_tween = create_tween()
-			zoom_tween.tween_property($Camera3D,"position:y",$Camera3D.position.y-5,0.25)
+			zoom_tween.tween_property($".","position:y",$".".position.y-5,0.25)
 			zoom_tween.play()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var zoom_tween = create_tween()
-			zoom_tween.tween_property($Camera3D,"position:y",$Camera3D.position.y+5,0.25)
+			zoom_tween.tween_property($".","position:y",$".".position.y+5,0.25)
 			zoom_tween.play()
 		
