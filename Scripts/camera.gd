@@ -25,6 +25,7 @@ func _physics_process(delta: float):
 			locked = not locked
 			if locked == true:
 				self.global_position = cam_position
+				$Camera3D.look_at(center_of_rotation)
 			else:
 				self.global_position = center_of_rotation + Vector3(0,20,0)
 				$".".global_rotation.y = 0
