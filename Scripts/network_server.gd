@@ -34,11 +34,11 @@ func create_hex(center_x,center_y):
 	new_hex.global_position = Vector3(center_x, 2, center_y) 
 
 @rpc("any_peer","call_local","reliable")
-func update_hex(path):
+func update_hex(path,resource):
 	for client in multiplayer.get_peers():
-		update_hex.rpc_id(client,path)
+		update_hex.rpc_id(client,path,resource)
 	var hex = get_node(path)
 	hex.find_child("Information").find_child("Number").text = "0"
-	hex.find_child("Information").find_child("Resource").text = hex.resource
+	hex.find_child("Information").find_child("Resource").text = resource
 	
 	
