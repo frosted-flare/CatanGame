@@ -24,13 +24,19 @@ func _physics_process(delta: float):
 		if Input.is_action_just_pressed("Lock"):
 			locked = not locked
 			if locked == true:
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Locks mouse
 				cam_position.y = 20
 				self.global_position = cam_position
 				$Camera3D.look_at(center_of_rotation)
+				$Camera3D/CanvasLayer/Panel/ColorRect.visible = true
+				print($Camera3D/CanvasLayer/Panel/ColorRect.visible)
 			else:
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE # Unlocks mouse
 				self.global_position = center_of_rotation + Vector3(0,20,0)
 				$".".global_rotation.y = 0
 				$Camera3D.rotation_degrees = Vector3(-45,180,0)
+				$Camera3D/CanvasLayer/Panel/ColorRect.visible = false
+				print($Camera3D/CanvasLayer/Panel/ColorRect.visible)
 
 		if locked == false:
 			if Input.is_action_pressed("Left"):

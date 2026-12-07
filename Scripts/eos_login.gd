@@ -176,7 +176,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	print("Player %d disconnected" % peer_id)
 	exit_game()
 
-@rpc("any_peer", "call_local", "reliable")
+@rpc("authority", "call_local", "reliable")
 func start_game() -> void:
 	print("Game Started\n-------------")
 	var game_instance = game_scene.instantiate()

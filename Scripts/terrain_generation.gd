@@ -93,6 +93,7 @@ func remove_adjacent_vertices(vertex : Vector2, tolerance):
 			vertex_array.remove_at(i)
 
 func distribute_resources():
+	print(multiplayer.get_unique_id(),"Hello")
 	resource_array.shuffle()
 	var hexes = get_tree().get_nodes_in_group("Hexes")
 	for i in range(hexes.size()):
