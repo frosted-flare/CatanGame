@@ -186,4 +186,6 @@ func start_game() -> void:
 func _on_button_pressed() -> void:
 	if $CanvasLayer/Temp/LineEdit.text.is_valid_int():
 		lobby_size = int($CanvasLayer/Temp/LineEdit.text)
+		$CanvasLayer/Temp/Button.visible = false
+		$CanvasLayer/Temp/LineEdit.visible = false
 		setup()
