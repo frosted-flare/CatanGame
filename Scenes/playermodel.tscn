@@ -25,6 +25,15 @@ properties/5/replication_mode = 2
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ifga7"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ki46d"]
+bg_color = Color(0.22959337, 0.22959322, 0.22959322, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ifga7"]
 
 [node name="PlayerModel" type="Node3D" unique_id=1991106786]
@@ -58,6 +67,84 @@ offset_right = 6.0
 offset_bottom = 6.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="UI" type="Node" parent="Camera3D/CanvasLayer/Panel" unique_id=719144383]
+
+[node name="Current Player" type="Label" parent="Camera3D/CanvasLayer/Panel/UI" unique_id=1198893059]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ki46d")
+text = "Player : None"
+
+[node name="Hand" type="Node2D" parent="Camera3D/CanvasLayer/Panel/UI" unique_id=2035270327]
+
+[node name="Build_Button" type="Button" parent="Camera3D/CanvasLayer/Panel/UI" unique_id=1889560537]
+offset_left = 300.0
+offset_right = 427.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 48
+text = "Build
+"
+
+[node name="Trade_Button" type="Button" parent="Camera3D/CanvasLayer/Panel/UI" unique_id=27451741]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -441.0
+offset_right = -300.0
+offset_bottom = 75.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 48
+text = "Trade
+"
+
+[node name="Buildings" type="VBoxContainer" parent="Camera3D/CanvasLayer/Panel/UI" unique_id=427687407]
+offset_left = 300.0
+offset_top = 100.0
+offset_right = 612.0
+offset_bottom = 451.0
+
+[node name="Settlement_Button" type="Label" parent="Camera3D/CanvasLayer/Panel/UI/Buildings" unique_id=1991373743]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ki46d")
+text = "Settlement"
+
+[node name="Citty_Button" type="Label" parent="Camera3D/CanvasLayer/Panel/UI/Buildings" unique_id=1965267679]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ki46d")
+text = "City"
+
+[node name="Road_Button" type="Label" parent="Camera3D/CanvasLayer/Panel/UI/Buildings" unique_id=1038523894]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ki46d")
+text = "Road"
+
+[node name="Development_Button" type="Label" parent="Camera3D/CanvasLayer/Panel/UI/Buildings" unique_id=791255769]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ki46d")
+text = "Development"
+
+[node name="Back_Button" type="Label" parent="Camera3D/CanvasLayer/Panel/UI/Buildings" unique_id=1843411324]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ki46d")
+text = "Back"
+
+[node name="Trades" type="VBoxContainer" parent="Camera3D/CanvasLayer/Panel/UI" unique_id=1713271947]
+offset_left = 1479.0
+offset_top = 100.0
+offset_right = 1791.0
+offset_bottom = 451.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1542733919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5737294, 0.51175636)
