@@ -12,9 +12,9 @@ var EosSetup = false
 
 var local_lobby: HLobby
 
-const LOBBY_SIZE = 3
+var lobby_size = 3
 
-func _ready() -> void:
+func setup():
 	
 	display.text = "Starting"
 	
@@ -109,7 +109,7 @@ func _on_connect_login_callback(data: Dictionary) -> void:
 func create_lobby():
 	var create_opts := EOS.Lobby.CreateLobbyOptions.new()
 	create_opts.bucket_id = "Fight_Poker"
-	create_opts.max_lobby_members = LOBBY_SIZE
+	create_opts.max_lobby_members = lobby_size
 
 	var new_lobby = await HLobbies.create_lobby_async(create_opts)
 	if new_lobby == null:
@@ -165,8 +165,7 @@ func lock_lobby():
 func _on_peer_connected(peer_id: int) -> void:
 	display.text = "Player %d connected" % peer_id
 	print("Player %d connected" % peer_id)
-	if multiplayer.get_peers().size() + 2 == LOBBY_SIZE: # I have no idea why two works
-		print("JSDJSDFJSJDJSDFJSJDFJSFDJSFDJFJSDSDF")
+	if multiplayer.get_peers().size() + 2 == lobby_size: # I have no idea why two works
 		lock_lobby()
 		peer_user_id = peer_id
 		await get_tree().create_timer(1.5).timeout
@@ -183,3 +182,8 @@ func start_game() -> void:
 	var game_instance = game_scene.instantiate()
 	get_tree().current_scene.add_child(game_instance)
 	$CanvasLayer.visible = false
+
+func _on_button_pressed() -> void:
+	if $CanvasLayer/Temp/LineEdit.text.is_valid_int():
+		lobby_size = int($CanvasLayer/Temp/LineEdit.text)
+		setup()

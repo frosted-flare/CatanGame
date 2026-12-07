@@ -23,3 +23,20 @@ offset_top = 154.0
 offset_right = 662.0
 offset_bottom = 177.0
 theme_override_font_sizes/font_size = 64
+
+[node name="Button" type="Button" parent="CanvasLayer/Temp" unique_id=984551942]
+layout_mode = 0
+offset_right = 422.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 64
+text = "Start Search"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Temp" unique_id=1712794020]
+layout_mode = 0
+offset_top = 119.0
+offset_right = 350.0
+offset_bottom = 172.0
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Number Of Players"
+
+[connection signal="pressed" from="CanvasLayer/Temp/Button" to="." method="_on_button_pressed"]
